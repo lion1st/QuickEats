@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | QuickEats Delivery</title>
+    <meta name="description" content="QuickEats Delivery admin panel for uploading meals, managing listings, and keeping the menu updated.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Admin Panel | QuickEats Delivery">
+    <meta property="og:description" content="QuickEats Delivery admin panel for uploading meals, managing listings, and keeping the menu updated.">
+    <meta property="og:image" content="/images.png">
+    <meta property="og:image:alt" content="QuickEats Delivery logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Admin Panel | QuickEats Delivery">
+    <meta name="twitter:description" content="QuickEats Delivery admin panel for uploading meals, managing listings, and keeping the menu updated.">
+    <meta name="twitter:image" content="/images.png">
+    <link rel="icon" type="image/png" href="images.png">
+    <link rel="apple-touch-icon" href="images.png">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="brand-mark">
+                <img src="images.png" alt="QuickEats Delivery Logo" class="brand-logo">
+            </span>
+            <span class="brand-copy">
+                <strong>QuickEats</strong>
+                <small>Admin Studio</small>
+            </span>
+        </a>
+
+        <div class="nav-links">
+            <a href="about.html">About</a>
+            <a href="index.html">Home</a>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <section class="admin-hero">
+        <div class="admin-hero-copy">
+            <p class="section-kicker">Admin Dashboard</p>
+            <h1>Upload meals, manage listings, and keep the menu fresh.</h1>
+            <p>
+                Add new food items, edit details quickly, and maintain a clean, attractive menu experience for customers.
+            </p>
+        </div>
+        <button id="adminLiveBadge" class="admin-hero-badge" type="button" title="View current menu">
+            <span class="admin-live-dot"></span>
+            <span id="adminLiveBadgeText">Live Menu Control</span>
+        </button>
+    </section>
+
+    <section class="admin-shell">
+        <div class="admin-form-card">
+            <div class="admin-form-header">
+                <p class="section-kicker">Upload Form</p>
+                <h2>Food Management</h2>
+                <p>Create or update food cards that customers will see in the app.</p>
+            </div>
+
+            <div class="admin-form">
+                <input id="name" placeholder="Food Name">
+                <input id="price" placeholder="Price" type="number">
+                <input id="image" placeholder="Image URL">
+                <input id="restaurant" placeholder="Restaurant">
+                <input id="category" placeholder="Category">
+
+                <div class="admin-form-actions">
+                    <button id="addBtn" onclick="addFood()">Add Food</button>
+                    <button id="updateBtn" onclick="updateFood()" style="display: none;">Update Food</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-list-header">
+            <p class="section-kicker">Current Menu</p>
+            <h3>All Foods</h3>
+            <p>Review uploaded meals, edit any listing, or remove items that are no longer available.</p>
+        </div>
+        <div id="adminList"></div>
+
+        <div class="admin-list-header">
+            <p class="section-kicker">Orders</p>
+            <h3>Delivery Tracking Control</h3>
+            <p>Update order statuses here so customers can see live tracking progress on the tracking page.</p>
+        </div>
+        <div id="orderList"></div>
+    </section>
+
+    <script src="auth.js"></script>
+    <script src="init-admin.js"></script>
+    <script src="admin.js"></script>
+    <!-- References: auth.js (admin authentication), init-admin.js (admin initialization), admin.js (menu management) -->
+
+<footer class="footer">
+  <div class="footer-content">
+    <h3>QuickEats Delivery</h3>
+    <p>Fast, simple, and reliable food delivery for busy people and growing businesses.</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="admin-login.html">Admin Login</a>
+    </div>
+
+    <div class="socials">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-facebook-circle">facebook</i></a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-instagram">instagram</i></a>
+      <a href="https://x.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-twitter-x">twitter</i></a>
+    </div>
+
+    <p class="footer-team">Programmed by The Rookies.</p>
+    <p class="copy">&copy; <span id="year"></span> QuickEats Delivery. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

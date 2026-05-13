@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickEats Delivery | Fast Food Delivery in Kigali</title>
+    <meta name="description" content="QuickEats Delivery offers fast and reliable food delivery in Kigali. Browse meals, place orders quickly, and track your delivery with ease.">
+    <meta name="keywords" content="QuickEats, delivery, food delivery, Kigali, restaurant delivery, fast food delivery">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="QuickEats Delivery">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="QuickEats Delivery | Fast Food Delivery in Kigali">
+    <meta property="og:description" content="Browse meals, place orders quickly, and track your delivery with QuickEats Delivery.">
+    <meta property="og:image" content="/images.png">
+    <meta property="og:image:alt" content="QuickEats Delivery logo">
+    <meta property="og:site_name" content="QuickEats Delivery">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="QuickEats Delivery | Fast Food Delivery in Kigali">
+    <meta name="twitter:description" content="Browse meals, place orders quickly, and track your delivery with QuickEats Delivery.">
+    <meta name="twitter:image" content="/images.png">
+    <link rel="icon" type="image/png" href="images.png">
+    <link rel="apple-touch-icon" href="images.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "QuickEats Delivery",
+      "logo": "/images.png",
+      "image": "/images.png",
+      "description": "Fast and reliable food delivery service in Kigali."
+    }
+    </script>
+<link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="index.html" class="nav-brand">
+        <span class="brand-mark">
+            <img src="images.png" alt="QuickEats Delivery Logo" class="brand-logo">
+        </span>
+        <span class="brand-copy">
+            <strong>QuickEats</strong>
+            <small>Fast Delivery</small>
+        </span>
+    </a>
+
+    <div class="nav-search">
+        <input type="text" id="search" placeholder="Search food or restaurant">
+    </div>
+
+    <div class="nav-links">
+        <a href="about.html">About</a>
+        <a href="tracking.html">Tracking</a>
+        <a href="cart.html" class="nav-link-strong">Cart</a>
+        <a href="admin.html">Upload</a>
+    </div>
+</div>
+
+<section class="hero-banner">
+    <div class="hero-copy">
+        <p class="hero-kicker">Fast Meals, Faster Delivery</p>
+        <h1>Your favorite food, delivered hot and right on time.</h1>
+        <p>
+            Discover top meals, choose your quantity, and place your order in a few quick steps with QuickEats.
+        </p>
+        <div class="hero-actions">
+            <a href="#foodList" class="hero-button hero-button-primary">Order Now</a>
+            <a href="tracking.html" class="hero-button hero-button-secondary">Track Delivery</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="hero-visual-card">
+            <img src="images.png" alt="QuickEats delivery service logo">
+            <div class="hero-badge">Fresh picks. Fast drop-off.</div>
+        </div>
+    </div>
+</section>
+
+<div class="categories">
+    <button onclick="filterCategory('All')">All</button>
+    <button onclick="filterCategory('Burgers')">Burgers</button>
+    <button onclick="filterCategory('Pizza')">Pizza</button>
+    <button onclick="filterCategory('Drinks')">Drinks</button>
+    <button onclick="filterCategory('Chicken')">Chicken</button>
+    <button onclick="filterCategory('Dessert')">Dessert</button>
+    <button onclick="filterCategory('Snacks')">Snacks</button>
+</div>
+
+<section class="section-intro">
+    <p class="section-kicker">Popular Choices</p>
+    <h2>Browse meals customers love</h2>
+    <p>Pick a category, compare options, and add exactly what you want to your cart.</p>
+</section>
+
+<div id="foodList"></div>
+<div id="pagination" class="pagination"></div>
+
+<div id="checkoutPrompt" class="checkout-prompt" role="status" aria-live="polite">
+    <span>Item added to cart. Click to checkout.</span>
+    <a href="cart.html">Checkout</a>
+</div>
+
+
+<div class="contact">
+    <h2>Place order</h2>
+    <input id="fullName" placeholder="Full Name">
+    <input id="phone" placeholder="Phone Number">
+    <input id="email" placeholder="Email">
+    <input id="address" placeholder="Delivery Area or Neighborhood or street">
+    <button type="button" onclick="submitContact()">Submit</button>
+<p id="msg" class="status-message"></p>
+
+</div>
+<div class="contact">
+    <h2>Contact Us</h2>
+
+    <h3>Company Info</h3>
+    <p>QuickEats Delivery Ltd</p>
+    <p>Kigali, Rwanda - KN 12 St</p>
+    <p>Email: quickeat@gmail.com</p>
+    <p>Phone: +250 788 123 456</p>
+</div>
+<footer class="footer">
+  <div class="footer-content">
+    <h3>QuickEats Delivery</h3>
+    <p>Fast, simple, and reliable food delivery for busy people and growing businesses.</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="admin-login.html">Admin Login</a>
+    </div>
+
+    <div class="socials">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-facebook-circle">facebook</i></a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-instagram">instagram</i></a>
+      <a href="https://x.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-twitter-x">twitter</i></a>
+    </div>
+
+    <p class="footer-team">Programmed by The Rookies.</p>
+    <p class="copy">&copy; <span id="year"></span> QuickEats Delivery. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+<!-- References: data.js (food menu data), app.js (food display logic), cart.html (checkout flow), tracking.html (order tracking) -->
+<script src="auth.js"></script>
+<script src="app.js"></script>
+<script src="data.js"></script>
+
+</body>
+</html>

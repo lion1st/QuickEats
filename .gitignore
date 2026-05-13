@@ -1,0 +1,9 @@
+node_modules/
+mongodb/
+*.msi
+*.db
+*.db-wal
+*.db-shm
+.env
+email.env
+*.log

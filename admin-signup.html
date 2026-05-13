@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Admin Account | QuickEats Delivery</title>
+    <meta name="description" content="Create a QuickEats Delivery admin account to manage menu uploads and food listings.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Create Admin Account | QuickEats Delivery">
+    <meta property="og:description" content="Create a QuickEats Delivery admin account to manage menu uploads and food listings.">
+    <meta property="og:image" content="/images.png">
+    <meta property="og:image:alt" content="QuickEats Delivery logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Create Admin Account | QuickEats Delivery">
+    <meta name="twitter:description" content="Create a QuickEats Delivery admin account to manage menu uploads and food listings.">
+    <meta name="twitter:image" content="/images.png">
+    <link rel="icon" type="image/png" href="images.png">
+    <link rel="apple-touch-icon" href="images.png">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css" rel="stylesheet">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- References: auth.js (authentication logic), init-admin.js (admin setup), admin-auth.js (admin-specific auth) -->
+    <div class="auth-page">
+        <div class="auth-card">
+            <p class="auth-kicker">QuickEats Admin</p>
+            <h2>Create Admin Account</h2>
+            <p class="auth-subtitle">Set up an admin profile to upload meals, edit listings, and keep the menu fresh.</p>
+
+            <form id="adminSignupForm">
+                <input id="name" type="text" placeholder="Full Name" required>
+                <input id="email" type="email" placeholder="Email" required>
+                <input id="password" type="password" placeholder="Password" required>
+                <button type="submit">Create Account</button>
+            </form>
+
+            <div class="auth-links">
+                <p>Already have an account? <a href="admin-login.html">Login</a></p>
+                <p><a href="index.html">Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+      <div class="footer-content">
+        <h3>QuickEats Delivery</h3>
+        <p>Fast, simple, and reliable food delivery for busy people and growing businesses.</p>
+
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="cart.html">Cart</a>
+          <a href="tracking.html">Tracking</a>
+          <a href="admin-login.html">Admin Login</a>
+        </div>
+
+        <div class="socials">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-facebook-circle">facebook</i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-instagram">instagram</i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-twitter-x">twitter</i></a>
+        </div>
+
+        <p class="footer-team">Programmed by The Rookies.</p>
+        <p class="copy">&copy; <span id="year"></span> QuickEats Delivery. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="auth.js"></script>
+    <script src="admin-auth.js"></script>
+</body>
+</html>

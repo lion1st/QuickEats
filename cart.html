@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | QuickEats Delivery</title>
+    <meta name="description" content="Review your selected meals, update your order, and complete checkout with QuickEats Delivery.">
+    <meta name="keywords" content="QuickEats cart, food order cart, Kigali delivery cart">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Your Cart | QuickEats Delivery">
+    <meta property="og:description" content="Review your selected meals, update your order, and complete checkout with QuickEats Delivery.">
+    <meta property="og:image" content="/images.png">
+    <meta property="og:image:alt" content="QuickEats Delivery logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Your Cart | QuickEats Delivery">
+    <meta name="twitter:description" content="Review your selected meals, update your order, and complete checkout with QuickEats Delivery.">
+    <meta name="twitter:image" content="/images.png">
+    <link rel="icon" type="image/png" href="images.png">
+    <link rel="apple-touch-icon" href="images.png">
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="brand-mark">
+                <img src="images.png" alt="QuickEats Delivery Logo" class="brand-logo">
+            </span>
+            <span class="brand-copy">
+                <strong>QuickEats</strong>
+                <small>Fast Delivery</small>
+            </span>
+        </a>
+
+        <div class="nav-links">
+            <a href="about.html">About</a>
+            <a href="tracking.html">Tracking</a>
+            <a href="cart.html" class="nav-link-strong">Cart</a>
+        </div>
+    </div>
+
+    <div class="page-wrap">
+        <div class="page-header">
+            <p class="section-kicker">Your Order</p>
+            <h2>Your Cart</h2>
+            <p>Review your selected meals, confirm quantities, and complete checkout when you're ready.</p>
+        </div>
+        <div id="cartList"></div>
+        <h3 id="cartTotal">Total: RWF 0</h3>
+        <div class="cart-actions">
+            <button onclick="checkout()">Checkout</button>
+            
+            <button onclick="clearCart()">Clear Cart</button>
+        </div>
+    </div>
+    <footer class="footer">
+  <div class="footer-content">
+    <h3>QuickEats Delivery</h3>
+    <p>Fast, simple, and reliable food delivery for busy people and growing businesses.</p>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="cart.html">Cart</a>
+      <a href="tracking.html">Tracking</a>
+      <a href="admin-login.html">Admin Login</a>
+    </div>
+
+    <div class="socials">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-facebook-circle">facebook</i></a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-instagram">instagram</i></a>
+      <a href="https://x.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-twitter-x">twitter</i></a>
+    </div>
+
+    <p class="footer-team">Programmed by The Rookies.</p>
+    <p class="copy">&copy; <span id="year"></span> QuickEats Delivery. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+    <!-- References: auth.js (API base), cart.js (cart functionality), tracking.html (post-checkout redirect) -->
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+</body>
+</html>

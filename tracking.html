@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Your Delivery | QuickEats Delivery</title>
+    <meta name="description" content="Track your QuickEats Delivery order in real time and stay updated on the latest delivery progress.">
+    <meta name="keywords" content="QuickEats tracking, order tracking, Kigali delivery tracking">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Track Your Delivery | QuickEats Delivery">
+    <meta property="og:description" content="Track your QuickEats Delivery order in real time and stay updated on the latest delivery progress.">
+    <meta property="og:image" content="/images.png">
+    <meta property="og:image:alt" content="QuickEats Delivery logo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Track Your Delivery | QuickEats Delivery">
+    <meta name="twitter:description" content="Track your QuickEats Delivery order in real time and stay updated on the latest delivery progress.">
+    <meta name="twitter:image" content="/images.png">
+    <link rel="icon" type="image/png" href="images.png">
+    <link rel="apple-touch-icon" href="images.png">
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin=""
+    >
+
+    <link href="https://cdn.boxicons.com/3.0.8/fonts/basic/boxicons.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/3.0.8/fonts/filled/boxicons-filled.min.css" rel="stylesheet">
+<link href="https://cdn.boxicons.com/3.0.8/fonts/brands/boxicons-brands.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="index.html" class="nav-brand">
+            <span class="brand-mark">
+                <img src="images.png" alt="QuickEats Delivery Logo" class="brand-logo">
+            </span>
+            <span class="brand-copy">
+                <strong>QuickEats</strong>
+                <small>Fast Delivery</small>
+            </span>
+        </a>
+
+        <div class="nav-links">
+            <a href="about.html">About</a>
+            <a href="cart.html">Cart</a>
+            <a href="tracking.html" class="nav-link-strong">Tracking</a>
+        </div>
+    </div>
+
+    <div class="page-wrap">
+        <div class="page-header">
+            <p class="section-kicker">Live Updates</p>
+            <h2>Track Your Delivery</h2>
+            <p>Follow your order in real time and stay ready for your delivery arrival.</p>
+        </div>
+        <div class="contact">
+            <h3>Find Your Order</h3>
+            <input id="orderReferenceInput" placeholder="Enter order reference, for example QE-1234567890">
+            <button type="button" onclick="loadTrackingFromInput()">Track Order</button>
+            <p id="trackingLookupMessage" class="status-message"></p>
+        </div>
+        <div class="tracking-card">
+            <p id="trackingStatus">Preparing your order...</p>
+            <div class="tracking-bar">
+                <div id="trackingProgress"></div>
+            </div>
+            <div class="tracking-metrics">
+                <div class="tracking-metric">
+                    <span class="tracking-metric-label">Distance Left</span>
+                    <strong id="trackingDistance">-- km</strong>
+                </div>
+                <div class="tracking-metric">
+                    <span class="tracking-metric-label">Estimated Time</span>
+                    <strong id="trackingEta">-- min</strong>
+                </div>
+            </div>
+            <p id="trackingReference"></p>
+            <p id="trackingCustomer"></p>
+            <p id="trackingAddress"></p>
+            <p id="trackingSummary"></p>
+            <div class="map-box">
+                <div class="map-meta">
+                    <p class="map-kicker">Live Route Map</p>
+                    <span>Interactive OpenStreetMap delivery preview</span>
+                </div>
+                <div id="deliveryMap" class="delivery-map" aria-label="Delivery tracking map"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <h3>QuickEats Delivery</h3>
+        <p>Fast, simple, and reliable food delivery for busy people and growing businesses.</p>
+
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="cart.html">Cart</a>
+          <a href="tracking.html">Tracking</a>
+          <a href="admin-login.html">Admin Login</a>
+        </div>
+        <div class="socials">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-facebook-circle">facebook</i></a>
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-instagram">instagram</i></a>
+          <a href="https://x.com/" target="_blank" rel="noopener noreferrer"><i class="bxl bx-twitter-x">twitter</i></a>
+        </div>
+
+        <p class="footer-team">Programmed by The Rookies.</p>
+        <p class="copy">&copy; <span id="year"></span> QuickEats Delivery. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+    <!-- References: map.js (delivery map display), tracking.js (order tracking logic), server.js API endpoint -->
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+    ></script>
+    <script src="map.js"></script>
+    <script src="tracking.js"></script>
+</body>
+</html>
