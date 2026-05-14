@@ -153,8 +153,195 @@
 </script>
 <!-- References: data.js (food menu data), app.js (food display logic), cart.html (checkout flow), tracking.html (order tracking) -->
 <script src="auth.js"></script>
-<script src="app.js"></script>
 <script src="data.js"></script>
+<script src="app.js"></script>
+
+<script>
+// Fallback initialization if app.js doesn't execute properly
+document.addEventListener('DOMContentLoaded', function() {
+    // Wait a bit for app.js to load
+    setTimeout(function() {
+        // If displayFoods is not available, manually display foods
+        if (typeof window.displayFoods === 'undefined' && typeof window.DEFAULT_FOODS !== 'undefined' && window.DEFAULT_FOODS.length > 0) {
+            console.log("App.js didn't load properly, using fallback display");
+            
+            // Initialize cart and order details from localStorage
+            let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+            const orderDetailsKey = "orderDetails";
+            const itemsPerPage = 6;
+            let currentPage = 1;
+            
+            function getOrderDetails() {
+                return JSON.parse(localStorage.getItem(orderDetailsKey) || "null");
+            }
+            
+            function hasOrderDetails() {
+                const details = getOrderDetails();
+                return Boolean(details && details.fullName && details.phone && details.email && details.address);
+            }
+            
+            function displayFoodsFallback(list, page) {
+                const container = document.getElementById('foodList');
+                if (!container) return;
+                
+                container.innerHTML = '';
+                const start = (page - 1) * itemsPerPage;
+                const paginatedFoods = list.slice(start, start + itemsPerPage);
+                
+                paginatedFoods.forEach((food) => {
+                    container.innerHTML += `
+                        <div class="card">
+                            <img src="${food.image}" alt="${food.name}">
+                            <div class="card-content">
+                                <h3>${food.name}</h3>
+                                <p>${food.restaurant || ""}</p>
+                                <p class="price">RWF ${food.price}</p>
+                                <div style="display: flex; gap: 8px; align-items: center; margin-top: 10px;">
+                                    <input type="number" id="qty_${food.id}" min="1" value="1" style="width: 60px; padding: 6px; border: 1px solid #ccc; border-radius: 4px;">
+                                    <button onclick="window.addToCartFallback(${food.id})" style="flex: 1; padding: 8px; background: #ff6b35; color: white; border: none; border-radius: 4px; cursor: pointer;">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                // Update pagination
+                const pagination = document.getElementById('pagination');
+                if (pagination) {
+                    pagination.innerHTML = '';
+                    const totalPages = Math.ceil(list.length / itemsPerPage);
+                    for (let i = 1; i <= totalPages; i++) {
+                        const button = document.createElement('button');
+                        button.textContent = i;
+                        button.className = i === page ? 'active-page' : '';
+                        button.onclick = function() {
+                            currentPage = i;
+                            displayFoodsFallback(window.DEFAULT_FOODS, i);
+                        };
+                        pagination.appendChild(button);
+                    }
+                }
+                
+                currentPage = page;
+            }
+            
+            window.addToCartFallback = function(foodId) {
+                if (!hasOrderDetails()) {
+                    alert("Please fill in and submit the Place order form below before adding items to cart.");
+                    document.querySelector('.contact').scrollIntoView({ behavior: 'smooth' });
+                    return;
+                }
+                
+                const food = window.DEFAULT_FOODS.find(f => f.id === foodId);
+                if (!food) {
+                    alert("Item not found.");
+                    return;
+                }
+                
+                const quantityInput = document.getElementById(`qty_${foodId}`);
+                const quantity = quantityInput ? parseInt(quantityInput.value, 10) : 1;
+                
+                if (!Number.isInteger(quantity) || quantity <= 0) {
+                    alert("Please enter a valid item quantity (must be at least 1).");
+                    return;
+                }
+                
+                const orderDetails = getOrderDetails();
+                cart.push({
+                    ...food,
+                    quantity: quantity,
+                    client: {
+                        fullName: orderDetails.fullName,
+                        phone: orderDetails.phone,
+                        address: orderDetails.address
+                    }
+                });
+                
+                localStorage.setItem("cart", JSON.stringify(cart));
+                
+                // Show checkout prompt
+                const prompt = document.getElementById('checkoutPrompt');
+                if (prompt) {
+                    prompt.classList.add('is-visible');
+                    setTimeout(() => {
+                        window.location.href = 'cart.html';
+                    }, 1200);
+                }
+            };
+            
+            window.filterCategoryFallback = function(category) {
+                if (category === 'All') {
+                    displayFoodsFallback(window.DEFAULT_FOODS, 1);
+                } else {
+                    const filtered = window.DEFAULT_FOODS.filter(f => f.category === category);
+                    displayFoodsFallback(filtered, 1);
+                }
+            };
+            
+            // Hook up category buttons
+            const categoryButtons = document.querySelectorAll('.categories button');
+            categoryButtons.forEach(btn => {
+                btn.onclick = function() {
+                    window.filterCategoryFallback(this.textContent);
+                };
+            });
+            
+            const container = document.getElementById('foodList');
+            if (container && container.innerHTML.trim() === '') {
+                displayFoodsFallback(window.DEFAULT_FOODS, 1);
+            }
+            
+            // Hook up search
+            const searchInput = document.getElementById('search');
+            if (searchInput) {
+                searchInput.addEventListener('input', function(e) {
+                    const value = e.target.value.toLowerCase();
+                    const filtered = window.DEFAULT_FOODS.filter(food => {
+                        return (
+                            String(food.name || '').toLowerCase().includes(value) ||
+                            String(food.restaurant || '').toLowerCase().includes(value)
+                        );
+                    });
+                    displayFoodsFallback(filtered, 1);
+                });
+            }
+            
+            // Hook up submit button
+            const submitBtn = document.querySelector('.contact button[type="button"]');
+            if (submitBtn) {
+                submitBtn.onclick = function() {
+                    const fullName = document.getElementById('fullName');
+                    const phone = document.getElementById('phone');
+                    const email = document.getElementById('email');
+                    const address = document.getElementById('address');
+                    const msg = document.getElementById('msg');
+                    
+                    if (!fullName.value.trim() || !phone.value.trim() || !email.value.trim() || !address.value.trim()) {
+                        msg.textContent = "Please fill in all fields.";
+                        msg.style.color = "red";
+                        msg.classList.add("is-visible");
+                        return;
+                    }
+                    
+                    localStorage.setItem(
+                        orderDetailsKey,
+                        JSON.stringify({
+                            fullName: fullName.value.trim(),
+                            phone: phone.value.trim(),
+                            email: email.value.trim(),
+                            address: address.value.trim()
+                        })
+                    );
+                    
+                    msg.textContent = "Order details saved. You can now add food to cart.";
+                    msg.style.color = "green";
+                    msg.classList.add("is-visible");
+                };
+            }
+        }
+    }, 500);
+});
+</script>
 
 </body>
 </html>

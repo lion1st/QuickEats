@@ -5,6 +5,9 @@ const orderDetailsKey = "orderDetails";
 const API_BASE = window.API_BASE || "http://localhost:3001";
 let foodsCache = [];
 
+// Error logging
+window.appErrors = [];
+
 function getOrderDetails() {
     return JSON.parse(localStorage.getItem(orderDetailsKey) || "null");
 }
@@ -136,21 +139,27 @@ async function fetchFoods() {
     const container = document.getElementById("foodList");
 
     try {
-        foodsCache = await fetch(`${API_BASE}/api/foods`).then((response) => {
-            if (!response.ok) {
-                throw new Error("Failed to load foods.");
-            }
+        const response = await fetch(`${API_BASE}/api/foods`);
 
-            return response.json();
-        });
-
-        displayFoods(foodsCache, 1);
-    } catch (error) {
-        console.error(error);
-        if (container) {
-            container.innerHTML = "<p>Unable to load foods. Make sure the backend is running on port 3001.</p>";
+        if (!response.ok) {
+            throw new Error("Failed to load foods from backend.");
         }
+
+        foodsCache = await response.json();
+        console.log("Loaded foods from backend API");
+    } catch (error) {
+        console.log("Backend not available, using local food data instead.", error);
+        foodsCache = (typeof window.DEFAULT_FOODS !== 'undefined' && Array.isArray(window.DEFAULT_FOODS)) ? window.DEFAULT_FOODS : [];
     }
+
+    if (!foodsCache || foodsCache.length === 0) {
+        if (container) {
+            container.innerHTML = "<p>Unable to load foods. Please ensure data.js is loaded.</p>";
+        }
+        return;
+    }
+
+    displayFoods(foodsCache, 1);
 }
 
 function filterCategory(category) {
@@ -243,12 +252,34 @@ document.getElementById("search")?.addEventListener("input", (event) => {
     displayFoods(filtered, 1);
 });
 
-document.addEventListener("DOMContentLoaded", () => {
-    placeCheckoutPrompt();
-    loadSavedOrderDetails();
-    fetchFoods();
-});
+// Initialize when page is ready
+function initializeApp() {
+    try {
+        placeCheckoutPrompt();
+        loadSavedOrderDetails();
+        fetchFoods();
+    } catch (error) {
+        console.error("Error initializing app:", error);
+        window.appErrors.push(error.message);
+    }
+}
 
+// Multiple initialization strategies to ensure it runs
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeApp);
+} else {
+    // Page already loaded
+    setTimeout(initializeApp, 100);
+}
+
+// Also try to initialize on load
+window.addEventListener("load", initializeApp);
+
+// Ensure functions are globally available
 window.filterCategory = filterCategory;
 window.addToCart = addToCart;
 window.submitContact = submitContact;
+window.displayFoods = displayFoods;
+window.loadSavedOrderDetails = loadSavedOrderDetails;
+window.fetchFoods = fetchFoods;
+window.initializeApp = initializeApp;

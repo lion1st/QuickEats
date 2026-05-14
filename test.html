@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Food Display</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="index.html" class="nav-brand">
+        <span class="brand-mark">
+            <img src="images.png" alt="QuickEats Delivery Logo" class="brand-logo" style="max-width: 30px;">
+        </span>
+        <span class="brand-copy">
+            <strong>QuickEats</strong>
+            <small>Fast Delivery</small>
+        </span>
+    </a>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+    </div>
+</div>
+
+<section class="section-intro">
+    <p class="section-kicker">Popular Choices</p>
+    <h2>Browse meals customers love</h2>
+    <p>Pick a category, compare options, and add exactly what you want to your cart.</p>
+</section>
+
+<div id="foodList"></div>
+
+<script src="data.js"></script>
+<script>
+// Test script
+console.log("Page loaded");
+console.log("DEFAULT_FOODS available:", typeof window.DEFAULT_FOODS !== 'undefined');
+console.log("Food count:", window.DEFAULT_FOODS ? window.DEFAULT_FOODS.length : 0);
+
+if (window.DEFAULT_FOODS && window.DEFAULT_FOODS.length > 0) {
+    const container = document.getElementById('foodList');
+    window.DEFAULT_FOODS.forEach((food) => {
+        container.innerHTML += `
+            <div class="card">
+                <img src="${food.image}" alt="${food.name}" style="max-width: 200px;">
+                <div class="card-content">
+                    <h3>${food.name}</h3>
+                    <p>${food.restaurant || ""}</p>
+                    <p class="price">RWF ${food.price}</p>
+                    <button>Add to Cart</button>
+                </div>
+            </div>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>
